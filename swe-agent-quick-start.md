@@ -834,7 +834,7 @@ style: |
   </div>
   <div class="card">
     <h3>例えば</h3>
-    <p>ファイル操作、DB操作、Web検索、Googleドライブなど</p>
+    <p>ファイル操作、パターン検索、Web検索、正規表現検索など</p>
   </div>
 </div>
 
@@ -1048,7 +1048,7 @@ style: |
   </div>
   <div class="mini-card">
     <h3>Skill</h3>
-    <p>進め方を<strong>教える</strong>層</p>
+    <p>進め方・参考情報・前例を<strong>教える</strong></p>
   </div>
   <div class="mini-card">
     <h3>MCP + Skill</h3>
@@ -1057,10 +1057,19 @@ style: |
 </div>
 
 <div class="prompt-box">
-  迷ったら：
-  <strong>外部接続は MCP / 手順の再利用は Skill / 文脈分離は Subagent</strong>
+  Skill の <strong>Progressive disclosure（段階的開示）</strong>:
+  固定費はメタデータだけで、
+  <code>SKILL.md</code> の本文や追加の参照ファイルは、関連した時だけ読む。つまり Skill は、長い手順、参照や知識を<strong>畳んでおき、必要になった時だけ展開する</strong>ための仕組み
   <br>
-  コンテキスト管理観点から、ツール系はコンテキストを圧迫しやすいので「MCPは重くなるかも」という観点を常に意識してください
+  <br>
+  （あくまで持論）プログラムの<strong>カプセル化（Encapsulation）</strong>のように、<strong>プロンプトをモジュール</strong>として扱う思想だ
+</div>
+
+<div class="prompt-box">
+  迷ったら：
+  <strong>外部接続は MCP / 手順の再利用・階層化は Skill / 文脈分離は Subagent</strong>
+  <br>
+  コンテキスト管理観点から、ツール系はコンテキストを圧迫しやすいので<strong>「MCPは重くなるかも」</strong>という観点を常に意識してください
 </div>
 
 ---
@@ -1071,7 +1080,12 @@ style: |
 これらを入れないとコーディングエージェント使えないの？
 </div>
 <div class="prompt-box">
-  <strong>否。</strong>まったく設定しないバニラ状態でも十分使えるので、なにも考えずに始めちゃってください
+  <strong>否。</strong>まったく設定しない<strong>バニラ</strong>状態でも十分使えるので、なにも考えずに始めちゃってください
+  <br>
+  <br>
+  大事な前提：<strong><code>Claude is already very smart. Only add context Claude doesn't already have. </code></strong>
+  <br>
+  　　　　　　ーー Claude はそのままでも賢い。「知り得ない文脈」だけ教えましょう。
 </div>
 
 ---
@@ -1081,22 +1095,22 @@ style: |
 <div class="cards">
   <div class="card">
     <h3>Step 1</h3>
-    <p><code>claude</code> コマンドを入れる</p>
+    <p><code>Claude Code</code>をインストール</p>
   </div>
   <div class="card">
     <h3>Step 2</h3>
-    <p>環境変数で Bedrock に向けて起動する</p>
+    <p>環境変数 ＋ Bedrock で起動する</p>
   </div>
   <div class="card">
     <h3>Step 3</h3>
-    <p><code>~/.claude/settings.json</code> に永続化する</p>
+    <p><code>~/.claude/settings.json</code> で設定を永続化させる</p>
   </div>
 </div>
 
 <div class="two-cards">
   <div class="card">
     <h3>この本編で扱う範囲</h3>
-    <p>Claude Code 側の設定だけ、AWS の <code>profile</code> と <code>login</code> は付録へ</p>
+    <p>Claude Code 側の設定だけ、AWS の <code>profile</code> と <code>login</code> は事前準備で</p>
   </div>
   <div class="card">
     <h3>前提</h3>
@@ -1164,9 +1178,7 @@ New-Item -ItemType Directory -Force "$HOME/.claude" | Out-Null
 '{"env":{"CLAUDE_CODE_USE_BEDROCK":"1","AWS_REGION":"us-east-1","AWS_PROFILE":"my-sandbox"}}' | Set-Content "$HOME/.claude/settings.json"
 ```
 
-
-<div class="footnote">公式 user settings file: <code>~/.claude/settings.json</code></div>
-<div class="footnote"><code>~/.bashrc</code>なども同様な効果が得られる</div>
+<div class="footnote"><code>~/.claude/settings.json</code>はプロジェクト内の<code>./claude/settings.json</code>、<code>~/.bashrc</code>やコマンド引数などにオーバーライトされるので要注意</div>
 
 ---
 
@@ -1201,11 +1213,11 @@ claude
 <div class="two-cards">
   <div class="card">
     <h3>起動できない</h3>
-    <p><code>claude --version</code> を確認する</p>
+    <p><code>claude --version</code> でインストールを確認する</p>
   </div>
   <div class="card">
     <h3>Bedrock エラー</h3>
-    <p>環境変数を確認</p>
+    <p>環境変数や設定ファイル（<code>~/.claude</code>など）を確認</p>
   </div>
 </div>
 
@@ -1269,7 +1281,7 @@ claude
 
 <div class="prompt-box">
   使い分け：
-  人（と別コーディングエージェント）と共有したいなら <code>plan.md</code>、コーディングエージェントを行儀よく走らせたい場合はプランモード
+  人（と別コーディングエージェント）と共有したいなら <code>plan.md</code>、改修が重く影響範囲が大きい場合はプランモード
 </div>
 
 ---
@@ -1280,7 +1292,7 @@ claude
     <h3>最低限ガードレール</h3>
     <ul class="checklist">
       <li>本番影響や <code>secrets</code> は要注意</li>
-      <li>ルールがちゃんとしていないと <code>YOLO</code>（権限全任せ）しない</li>
+      <li>ルールなしの <code>YOLO</code>（権限全任せ）はしない</li>
       <li>Gitを活用しましょう</li>
       <li>プランモード、<code>plan.md</code>、テスト</li>
     </ul>

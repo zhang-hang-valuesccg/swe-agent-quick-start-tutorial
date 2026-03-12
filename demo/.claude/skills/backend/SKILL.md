@@ -16,5 +16,7 @@ A web application that serves simple APIs.
 ## APIs
 - `GET /approve`
 
+Check [api.md](./references/api.md) for api spec details.
+
 ## References Map
 - API spec: [api.md](./references/api.md)
