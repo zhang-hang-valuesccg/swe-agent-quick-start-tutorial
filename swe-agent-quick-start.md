@@ -1292,7 +1292,7 @@ claude
     <h3>最低限ガードレール</h3>
     <ul class="checklist">
       <li>本番影響や <code>secrets</code> は要注意</li>
-      <li>ルールなしの <code>YOLO</code>（権限全任せ）はしない</li>
+      <li><code>YOLO</code>（権限全任せ）の前に、やっていよい/ダメの境界線を作る</li>
       <li>Gitを活用しましょう</li>
       <li>プランモード、<code>plan.md</code>、テスト</li>
     </ul>
@@ -1301,6 +1301,19 @@ claude
 <div class="prompt-box">
   今日のメッセージ:
   <strong>まず始める、まず動かす、そこから積み上げる</strong>
+</div>
+
+---
+
+## 最後の一言
+
+<div class="card">
+  <h3>AI活用に対する懸念：AIが書いたコードって、ホントに大丈夫？</h3>
+  <ul class="checklist">
+    <li>ちゃんと使えこなせば、人間より遥かに<strong>「賢い」</strong>コードを書ける</li>
+    <li>本当な懸念点は、AIが<strong>「バカ」</strong>じゃなく<strong>「賢すぎる」</strong>のだ</li>
+    <li>AIと賢さで競うの、やめよう</li>
+  </ul>
 </div>
 
 ---
